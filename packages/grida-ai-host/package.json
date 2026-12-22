@@ -75,7 +75,7 @@
   "dependencies": {
     "@grida/ai": "workspace:*",
     "@grida/daemon": "workspace:*",
-    "hono": "^4.6.14"
+    "hono": "^4.13.26"
   },
   "devDependencies": {
     "tsdown": "^0.22.1",

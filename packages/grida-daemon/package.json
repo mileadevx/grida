@@ -67,7 +67,7 @@
   "dependencies": {
     "@grida/auth": "workspace:*",
     "@hono/node-server": "1.19.9",
-    "hono": "4.11.8"
+    "hono": "4.13.26"
   },
   "devDependencies": {
     "@vitest/browser-playwright": "4.0.18",
