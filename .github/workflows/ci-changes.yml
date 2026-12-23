@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       rust: ${{ steps.select.outputs.rust }}
       conformance: ${{ steps.select.outputs.conformance }}

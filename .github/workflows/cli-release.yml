@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   guard:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       publish: ${{ steps.release.outputs.publish }}
       version: ${{ steps.release.outputs.version }}
@@ -67,7 +67,7 @@ jobs:
   publish:
     needs: [guard, package, conformance, docs, auth, api]
     if: needs.guard.outputs.publish == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     environment: npm-publish
     permissions:
