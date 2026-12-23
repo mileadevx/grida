@@ -21,7 +21,7 @@ on:
 jobs:
   guard:
     name: Require main branch
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Reject non-main releases
         if: ${{ github.ref != 'refs/heads/main' }}
@@ -178,7 +178,7 @@ jobs:
   release:
     name: Assemble draft release
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
     steps:
