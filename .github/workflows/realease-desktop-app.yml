@@ -40,7 +40,7 @@ jobs:
         os:
           # Each job builds and runs the agent for the installer it makes.
           - name: linux-x64
-            image: ubuntu-24.04
+            image: self-hosted
             arch: x64
           - name: linux-arm64
             image: ubuntu-24.04-arm
