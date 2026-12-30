@@ -34,7 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: self-hosted
+          - image: ubuntu-24.04
             arch: x64
           - image: ubuntu-24.04-arm
             arch: arm64
@@ -44,7 +44,7 @@ jobs:
             arch: arm64
           - image: macos-15-intel
             arch: x64
-    runs-on: ${{ matrix.image }}
+    runs-on: ${{ matrix.image == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.image == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.image }}
     defaults:
       run:
         working-directory: ./desktop

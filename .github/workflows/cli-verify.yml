@@ -28,7 +28,7 @@ jobs:
   tooling:
     needs: changes
     if: needs.changes.outputs.tooling == 'true'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -47,7 +47,7 @@ jobs:
     name: CLI package verification
     if: always()
     needs: [changes, delivery, tooling]
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -22,7 +22,7 @@ concurrency:
 jobs:
   publish-packages:
     if: github.repository == 'gridaco/grida' && github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     environment: npm-publish
     permissions:
       contents: read
@@ -79,7 +79,7 @@ jobs:
 
   tag:
     needs: publish-packages
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
     env:

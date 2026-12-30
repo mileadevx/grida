@@ -82,8 +82,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [self-hosted, macos-latest]
-    runs-on: ${{ matrix.os }}
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -134,7 +134,7 @@ jobs:
       # Synthetic profiles are temporary; do not upload credential artifacts.
   auth:
     # Keep the browser fixture on an OS supported by the pinned Playwright.
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 45
     defaults:
       run:

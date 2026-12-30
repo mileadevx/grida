@@ -21,7 +21,7 @@ on:
 jobs:
   guard:
     name: Require main branch
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Reject non-main releases
         if: ${{ github.ref != 'refs/heads/main' }}
@@ -40,7 +40,7 @@ jobs:
         os:
           # Each job builds and runs the agent for the installer it makes.
           - name: linux-x64
-            image: self-hosted
+            image: ubuntu-24.04
             arch: x64
           - name: linux-arm64
             image: ubuntu-24.04-arm
@@ -62,7 +62,7 @@ jobs:
             image: macos-15-intel
             arch: x64
             mac_arch: x64
-    runs-on: ${{ matrix.os.image }}
+    runs-on: ${{ matrix.os.image == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os.image == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.os.image == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.os.image }}
     env:
       HAS_SIGNING: ${{ secrets.APPLE_CERTIFICATE_P12 != '' && secrets.APPLE_CERTIFICATE_PASSWORD != '' && secrets.APPLE_SIGNING_IDENTITY != '' }}
       HAS_NOTARIZE: ${{ secrets.APPLE_API_KEY_P8 != '' && secrets.APPLE_API_KEY_ID != '' && secrets.APPLE_API_ISSUER != '' }}
@@ -178,7 +178,7 @@ jobs:
   release:
     name: Assemble draft release
     needs: build
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
     steps:
